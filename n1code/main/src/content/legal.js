@@ -11,7 +11,7 @@
  */
 export const CONTROLLER = {
   name: "Nico Jans",
-  email: "inbox@n1code.dev",
+  email: "info@n1code.dev",
 };
 
 const { name: CONTROLLER_NAME, email: CONTROLLER_EMAIL } = CONTROLLER;

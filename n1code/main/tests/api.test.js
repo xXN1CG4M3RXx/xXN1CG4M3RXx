@@ -2,17 +2,17 @@ import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { app } from '../netlify/functions/api.js';
 
-vi.mock('resend', () => {
-  return {
-    Resend: class {
-      constructor() {
-        this.emails = {
-          send: vi.fn().mockResolvedValue({ data: { id: 'test-email-id' }, error: null })
-        };
-      }
+const { sendMock } = vi.hoisted(() => ({
+  sendMock: vi.fn().mockResolvedValue({ data: { id: 'test-email-id' }, error: null }),
+}));
+
+vi.mock('resend', () => ({
+  Resend: class {
+    constructor() {
+      this.emails = { send: sendMock };
     }
-  };
-});
+  },
+}));
 
 const jsonResponse = (body, status = 200) => ({
   ok: status >= 200 && status < 300,
@@ -51,6 +51,32 @@ describe('Netlify API Serverless Functions', () => {
     });
     expect(res.statusCode).toEqual(200);
     expect(res.body).toHaveProperty('success', true);
+
+    // Every n1code.dev email goes through info@ — notification and sender alike.
+    const payload = sendMock.mock.calls.at(-1)[0];
+    expect(payload.from).toBe('Contact Form <info@n1code.dev>');
+    expect(payload.to).toBe('info@n1code.dev');
+    expect(payload.reply_to).toBe('test@example.com');
+  });
+
+  it('POST /api/reply should send from info@n1code.dev', async () => {
+    const saved = process.env.ADMIN_API_KEY;
+    process.env.ADMIN_API_KEY = 'test-admin-key';
+
+    try {
+      const res = await request(app).post('/api/reply').send({
+        toEmail: 'visitor@example.com',
+        subject: 'Re: your inquiry',
+        message: 'Thanks for writing.',
+        adminKey: 'test-admin-key'
+      });
+
+      expect(res.statusCode).toEqual(200);
+      expect(sendMock.mock.calls.at(-1)[0].from).toBe('info@n1code.dev');
+    } finally {
+      if (saved === undefined) delete process.env.ADMIN_API_KEY;
+      else process.env.ADMIN_API_KEY = saved;
+    }
   });
 
   it('GET /api/steam should return 400 if steamId is missing', async () => {

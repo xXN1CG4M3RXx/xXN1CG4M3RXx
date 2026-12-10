@@ -49,8 +49,8 @@ router.post('/contact', async (req, res) => {
     }
 
     const { data, error: resendError } = await resend.emails.send({
-      from: 'Contact Form <no-reply@n1code.dev>',
-      to: 'inbox@n1code.dev',
+      from: 'Contact Form <info@n1code.dev>',
+      to: 'info@n1code.dev',
       subject: `New Contact Form Submission from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\nMessage:\n${message}`,
       reply_to: email,
