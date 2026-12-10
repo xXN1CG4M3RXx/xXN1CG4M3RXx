@@ -7,10 +7,17 @@ import Reveal from "./Reveal";
 
 const EMPTY_FORM = { name: "", email: "", message: "" };
 
+// Set to false when the mail contact is ready to go live again.
+const UNDER_CONSTRUCTION = true;
+
 /**
  * Contact form. Behaviour is unchanged from the original page: Turnstile first,
  * then the Netlify contact function (which validates the token server side),
  * then the message is stored in Firestore.
+ *
+ * `UNDER_CONSTRUCTION` swaps the form for a "not yet available" panel so the
+ * section is still visible but can no longer receive messages (this keeps the
+ * section from being spammed while the mail contact is being reworked).
  *
  * `compact` trims the outer chrome so the same form can sit in the overview
  * page and on the standalone /contact route.
@@ -86,6 +93,28 @@ export default function ContactForm() {
         Send Message
       </>
     );
+
+  if (UNDER_CONSTRUCTION) {
+    return (
+      <div
+        className="relative flex flex-col items-center gap-4 rounded-3xl border border-sky-aqua-500/15 bg-slate-950/50 p-6 text-center backdrop-blur-xl sm:p-10"
+        role="status"
+      >
+        <div className="hud-corner hud-corner--tl" />
+        <div className="hud-corner hud-corner--tr" />
+        <div className="hud-corner hud-corner--bl" />
+        <div className="hud-corner hud-corner--br" />
+        <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-sky-aqua-400/80">
+          contact portal // under construction
+        </p>
+        <p className="max-w-md font-light text-slate-300">
+          The mail contact form is temporarily offline while I secure it from
+          spam and abuse. You will be able to reach me again here once it is
+          up.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form

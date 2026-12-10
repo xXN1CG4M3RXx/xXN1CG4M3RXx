@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for src/components/SetupList.jsx</title>
+    <title>Code coverage report for src/components/SkillsGrid.jsx</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../prettify.css" />
     <link rel="stylesheet" href="../../base.css" />
@@ -19,34 +19,34 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/components</a> SetupList.jsx</h1>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/components</a> SkillsGrid.jsx</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">86.36% </span>
+                <span class="strong">80.76% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>19/22</span>
+                <span class='fraction'>21/26</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">83.33% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>15/18</span>
+                <span class='fraction'>12/24</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>1/1</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">88.88% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>8/9</span>
             </div>
         
             
@@ -102,18 +102,13 @@
 <a name='L37'></a><a href='#L37'>37</a>
 <a name='L38'></a><a href='#L38'>38</a>
 <a name='L39'></a><a href='#L39'>39</a>
-<a name='L40'></a><a href='#L40'>40</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -121,12 +116,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -136,50 +134,70 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">export default function SetupList({ title, icon, items }) {
-  return (
-    &lt;div className="glassmorphism rounded-2xl p-8 border border-slate-800/60 hover:border-sky-aqua-500/30 transition-all duration-300"&gt;
-      &lt;div className="flex items-center gap-4 mb-8 border-b border-slate-800/80 pb-6"&gt;
-        &lt;div className="w-12 h-12 rounded-xl bg-sky-aqua-500/10 flex items-center justify-center border border-sky-aqua-500/20 text-sky-aqua-400"&gt;
-          {icon}
-        &lt;/div&gt;
-        &lt;h2 className="text-2xl font-bold text-slate-100 font-display tracking-wide"&gt;{title}&lt;/h2&gt;
-      &lt;/div&gt;
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Code2 } from "lucide-react";
+import { CATEGORIES, FALLBACK_CATEGORY } from "../lib/skills";
+import SkillCard from "./SkillCard";
 &nbsp;
-      &lt;div className="space-y-4"&gt;
-        {items.map((item, index) =&gt; (
-          &lt;div key={index} className="flex justify-between items-center group"&gt;
-            &lt;div className="flex flex-col"&gt;
-              &lt;span className="text-slate-300 font-medium tracking-wide group-hover:text-sky-aqua-400 transition-colors"&gt;
-                {item.name}
-              &lt;/span&gt;
-              &lt;span className="text-slate-500 text-xs font-mono mt-1"&gt;
-                {item.category}
-              &lt;/span&gt;
-            &lt;/div&gt;
-            {item.link &amp;&amp; (
-              &lt;a 
-                href={item.link} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-slate-600 hover:text-sky-aqua-400 transition-colors p-2"
-              &gt;
-                &lt;svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;
-                  &lt;path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /&gt;
-                &lt;/svg&gt;
-              &lt;/a&gt;
-            )}
+/**
+ * Skills page body. Groups the skill list into the fixed category order and
+ * renders each group as its own grid.
+ */
+export default function SkillsGrid({ <span class="branch-0 cbranch-no" title="branch not covered" >skills = []<span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>,</span> <span class="branch-1 cbranch-no" title="branch not covered" >c</span>lassName = ""<span class="branch-1 cbranch-no" title="branch not covered" > </span>})</span> {
+  const groups = CATEGORIES.map((category) =&gt; ({
+    category,
+    items: skills.filter((skill) =&gt; (<span class="branch-1 cbranch-no" title="branch not covered" >skill.</span>category || FALLBACK_CATEGORY) === category),
+  })<span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>).</span>filter((group) =&gt; group.items.length &gt; 0);
+&nbsp;
+  return (
+    &lt;div className={`space-y-14 ${className}`.trim()<span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>}&gt;</span>
+      {groups.map((group, groupIndex) =&gt; (
+        &lt;section key={group.category} className="scroll-mt-24" id={`stack-${group.category.toLowerCase()}s`}&gt;
+          &lt;header className="mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-3"&gt;
+            &lt;span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-aqua-500/25 bg-sky-aqua-500/10 text-sky-aqua-400"&gt;
+              &lt;Code2 className="h-4 w-4" /&gt;
+            &lt;/span&gt;
+            &lt;h2
+              className="font-display text-2xl font-bold tracking-wide text-slate-50"
+              aria-label={`${group.category}s`}
+            &gt;
+              {group.category}
+              &lt;span className="text-sky-aqua-500"&gt;s&lt;/span&gt;
+            &lt;/h2&gt;
+            &lt;span className="ml-auto font-mono text-[10px] uppercase tracking-[0.2em] text-slate-600"&gt;
+              {group.items.length} {<span class="branch-1 cbranch-no" title="branch not covered" >group.</span>items.length === 1 ? "skill" : "skills"}
+            &lt;/span&gt;
+          &lt;/header&gt;
+&nbsp;
+          &lt;div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"&gt;
+            {group.items.map((skill, index) =&gt; (
+              &lt;SkillCard key={<span class="branch-1 cbranch-no" title="branch not covered" >skill.</span>id ?? index} skill={skill} index={index + groupIndex} /&gt;
+            ))}
           &lt;/div&gt;
-        ))<span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>}</span>
-      &lt;/div&gt;<span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span></span>
+        &lt;/section&gt;
+      ))<span class="cstat-no" title="statement not covered" ><span class="branch-1 cbranch-no" title="branch not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>}</span></span>
     &lt;/div&gt;<span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span></span>
   );
 }
+&nbsp;
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -187,7 +205,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-08-27T13:50:43.198Z
+                at 2026-10-30T07:39:56.485Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
