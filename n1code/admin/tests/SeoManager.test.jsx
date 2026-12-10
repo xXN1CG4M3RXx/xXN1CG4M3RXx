@@ -63,7 +63,7 @@ describe('SeoManager', () => {
     getDoc.mockResolvedValueOnce({
       exists: () => false
     });
-    setDoc.mockResolvedValueOnce();
+    setDoc.mockResolvedValue(undefined);
 
     render(<SeoManager />);
 
@@ -77,8 +77,8 @@ describe('SeoManager', () => {
 
     await waitFor(() => {
       expect(setDoc).toHaveBeenCalled();
+      expect(screen.getByText('SEO settings saved successfully!')).toBeInTheDocument();
     });
-    expect(screen.getByText('SEO settings saved successfully!')).toBeInTheDocument();
   });
 
   it('saves seo data and calls build hook if provided', async () => {
@@ -89,7 +89,7 @@ describe('SeoManager', () => {
         buildHookUrl: "https://api.netlify.com/build_hooks/123"
       })
     });
-    setDoc.mockResolvedValueOnce();
+    setDoc.mockResolvedValue(undefined);
     
     global.fetch.mockResolvedValueOnce({ ok: true });
 
@@ -104,8 +104,8 @@ describe('SeoManager', () => {
     await waitFor(() => {
       expect(setDoc).toHaveBeenCalled();
       expect(global.fetch).toHaveBeenCalledWith('https://api.netlify.com/build_hooks/123', { method: 'POST' });
+      expect(screen.getByText('SEO settings saved successfully! Site rebuild triggered successfully.')).toBeInTheDocument();
     });
-    expect(screen.getByText('SEO settings saved successfully! Site rebuild triggered successfully.')).toBeInTheDocument();
   });
 
   it('handles build hook failure', async () => {
@@ -116,7 +116,7 @@ describe('SeoManager', () => {
         buildHookUrl: "https://api.netlify.com/build_hooks/123"
       })
     });
-    setDoc.mockResolvedValueOnce();
+    setDoc.mockResolvedValue(undefined);
     
     global.fetch.mockResolvedValueOnce({ ok: false });
 
