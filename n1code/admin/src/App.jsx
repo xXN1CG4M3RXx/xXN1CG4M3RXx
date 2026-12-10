@@ -9,7 +9,6 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import LinktreeManager from './components/LinktreeManager'
 import ProjectManager from './components/ProjectManager'
 import SetupManager from './components/SetupManager'
-import InboxManager from './components/InboxManager'
 import SeoManager from './components/SeoManager'
 import SkillsManager from './components/SkillsManager'
 import InterestsManager from './components/InterestsManager'
@@ -60,7 +59,6 @@ function App() {
               <NavLink to="/setup" className={({ isActive }) => `transition-colors hover:text-slate-200 whitespace-nowrap ${isActive ? 'text-sky-aqua-400 font-semibold' : 'text-slate-400'}`}>Setup</NavLink>
               <NavLink to="/interests" className={({ isActive }) => `transition-colors hover:text-slate-200 whitespace-nowrap ${isActive ? 'text-sky-aqua-400 font-semibold' : 'text-slate-400'}`}>Interests</NavLink>
               <NavLink to="/seo" className={({ isActive }) => `transition-colors hover:text-slate-200 whitespace-nowrap ${isActive ? 'text-sky-aqua-400 font-semibold' : 'text-slate-400'}`}>SEO</NavLink>
-              <NavLink to="/inbox" className={({ isActive }) => `transition-colors hover:text-slate-200 whitespace-nowrap ${isActive ? 'text-sky-aqua-400 font-semibold' : 'text-slate-400'}`}>Inbox</NavLink>
               <NavLink to="/analytics" className={({ isActive }) => `transition-colors hover:text-slate-200 whitespace-nowrap ${isActive ? 'text-sky-aqua-400 font-semibold' : 'text-slate-400'}`}>Analytics</NavLink>
             </nav>
 
@@ -82,7 +80,6 @@ function App() {
           <Route path="/setup" element={<ProtectedRoute user={user}><SetupManager /></ProtectedRoute>} />
           <Route path="/interests" element={<ProtectedRoute user={user}><InterestsManager /></ProtectedRoute>} />
           <Route path="/seo" element={<ProtectedRoute user={user}><SeoManager /></ProtectedRoute>} />
-          <Route path="/inbox" element={<ProtectedRoute user={user}><InboxManager /></ProtectedRoute>} />
           <Route path="/analytics" element={<ProtectedRoute user={user}><AnalyticsDashboard /></ProtectedRoute>} />
           <Route path="*" element={<ErrorPage code={404} />} />
           <Route path="/403" element={<ErrorPage code={403} />} />

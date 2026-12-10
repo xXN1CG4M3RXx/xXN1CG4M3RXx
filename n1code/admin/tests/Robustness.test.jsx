@@ -5,7 +5,6 @@ import { vi } from 'vitest';
 import Dashboard from '../src/pages/Dashboard';
 import InterestsManager from '../src/components/InterestsManager';
 import ProjectManager from '../src/components/ProjectManager';
-import InboxManager from '../src/components/InboxManager';
 import LinktreeManager from '../src/components/LinktreeManager';
 import SeoManager from '../src/components/SeoManager';
 import SetupManager from '../src/components/SetupManager';
@@ -44,7 +43,6 @@ const components = [
   { name: 'Dashboard', Component: Dashboard },
   { name: 'InterestsManager', Component: InterestsManager },
   { name: 'ProjectManager', Component: ProjectManager },
-  { name: 'InboxManager', Component: InboxManager },
   { name: 'LinktreeManager', Component: LinktreeManager },
   { name: 'SeoManager', Component: SeoManager },
   { name: 'SetupManager', Component: SetupManager },

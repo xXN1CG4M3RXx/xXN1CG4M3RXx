@@ -25,6 +25,5 @@ describe('Dashboard', () => {
     expect(screen.getByText('Setup')).toBeInTheDocument();
     expect(screen.getByText('Interests')).toBeInTheDocument();
     expect(screen.getByText('SEO')).toBeInTheDocument();
-    expect(screen.getByText('Inbox')).toBeInTheDocument();
   });
 });
