@@ -46,7 +46,6 @@ export const LEGAL_DOCS = {
               "Browser session storage: hasTrackedView remembers, for the current tab session, that the view counter has already been incremented.",
             ],
           },
-          "The contact form is currently disabled while it is being secured against spam. Until it is switched back on, no message can be submitted; the form entries above describe what happens when it is live.",
         ],
       },
       {
@@ -71,10 +70,10 @@ export const LEGAL_DOCS = {
           "The site is hosted and its data stored in the United States. These providers process data on my behalf or as independent controllers:",
           {
             list: [
-              "Google Firebase (Firestore, and Cloud Storage for images) — stores the settings documents that fill the public pages, the message documents and the aggregate counters.",
+              "Google Firebase (Firestore, and Cloud Storage for images) — stores the settings documents that fill the public pages and the aggregate counters.",
               "Netlify — hosts the site and runs the serverless functions that receive form submissions, and keeps request logs.",
-              "Resend — sends the notification email when the contact form is submitted (inactive while the form is disabled).",
-              "Cloudflare Turnstile — the invisible bot check in front of the contact form, used when the form is live.",
+              "Resend — sends the notification email when the contact form is submitted.",
+              "Cloudflare Turnstile — the invisible bot check in front of the contact form.",
               "AniList (graphql.anilist.co) — your browser fetches the public anime and manga lists from it.",
               "Steam image hosts (steamcdn-a.akamaihd.net, media.steampowered.com) — your browser loads game cover images from them.",
               "Google Fonts (fonts.googleapis.com, fonts.gstatic.com) — delivers the fonts used on every page.",
@@ -89,7 +88,7 @@ export const LEGAL_DOCS = {
         body: [
           {
             list: [
-              "Contact messages: around 12 months after the conversation is resolved, then deleted.",
+              "Contact messages: they are delivered to the info@n1code.dev mailbox by Resend and kept until the conversation is resolved, then deleted from the mailbox.",
               "Aggregate view and click counters: kept indefinitely — they are numbers attached to the site, not to a person.",
               "Server and function logs: kept according to Netlify's default retention for the plan in use.",
               "Browser caches: they stay in your browser until you clear them or the site overwrites them.",
@@ -117,7 +116,7 @@ export const LEGAL_DOCS = {
         id: "changes",
         heading: "Changes to this notice",
         body: [
-          "When the site starts doing something new — for example switching the contact form back on with a different mail provider — this page is updated and the date at the top moves with it.",
+          "When the site starts doing something new — for example changing the mail provider used for the contact form — this page is updated and the date at the top moves with it.",
         ],
       },
     ],

@@ -16,24 +16,6 @@ service cloud.firestore {
       return isAuthenticated();
     }
 
-    // Validate Contact Message Creation by public visitors
-    function isValidMessageCreate() {
-      let data = request.resource.data;
-      return data.keys().hasOnly(['name', 'email', 'message', 'createdAt', 'read'])
-        && data.name is string 
-        && data.name.size() > 0 
-        && data.name.size() <= 100
-        && data.email is string 
-        && data.email.size() > 3 
-        && data.email.size() <= 200
-        && data.email.matches('.+@.+\\..+')
-        && data.message is string 
-        && data.message.size() > 0 
-        && data.message.size() <= 5000
-        && data.read == false
-        && data.createdAt == request.time;
-    }
-
     // Validate Analytics Document Creation (first view/click)
     function isValidAnalyticsCreate() {
       let data = request.resource.data;
@@ -72,26 +54,14 @@ service cloud.firestore {
       allow update: if docId == 'analytics' && isValidAnalyticsUpdate();
     }
 
-    // 2. Messages / Inbox Collection (/messages/{messageId})
+    // 2. Messages (/messages/{messageId})
+    // Admin-only: contact form submissions are delivered by email (Resend), not
+    // written to Firestore, so public create is denied and only isAdmin() applies.
     match /messages/{messageId} {
-      // Visitors can submit contact form messages
-      allow create: if isValidMessageCreate();
-
-      // Authenticated admin can read, create, update (mark read/replied), or delete messages
       allow read, write: if isAdmin();
     }
 
-    // 3. Mail Collections (/mail/{mailId} and /emails/{emailId})
-    // Used by Firebase Trigger Email / SendGrid / Resend extensions
-    match /mail/{mailId} {
-      allow read, write: if isAdmin();
-    }
-
-    match /emails/{emailId} {
-      allow read, write: if isAdmin();
-    }
-
-    // 4. Private Settings Collection
+    // 3. Private Settings Collection
     // Protects build hooks and other sensitive backend-only settings
     match /private_settings/{docId} {
       allow read, write: if isAdmin();

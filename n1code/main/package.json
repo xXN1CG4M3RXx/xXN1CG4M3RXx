@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "netlify dev",
+    "dev": "npx netlify dev",
     "dev:frontend": "vite",
     "build": "vite build && node scripts/inject-seo.js && node scripts/generate-sitemap.js",
     "lint": "eslint .",
@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.6.1",
-    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "firebase": "^12.15.0",
@@ -50,3 +49,4 @@
     "vitest": "^4.1.11"
   }
 }
+

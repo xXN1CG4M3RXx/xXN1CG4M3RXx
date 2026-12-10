@@ -1,37 +1,44 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { AlertCircle, CheckCircle, Send } from "lucide-react";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { Turnstile } from "@marsidev/react-turnstile";
-import { db } from "../lib/firebase";
 import Reveal from "./Reveal";
 
-const EMPTY_FORM = { name: "", email: "", message: "" };
-
-// Set to false when the mail contact is ready to go live again.
-const UNDER_CONSTRUCTION = true;
+const EMPTY_FORM = { name: "", email: "", message: "", website: "" };
 
 /**
- * Contact form. Behaviour is unchanged from the original page: Turnstile first,
- * then the Netlify contact function (which validates the token server side),
- * then the message is stored in Firestore.
+ * Contact form. Turnstile first, then the Netlify `/api/contact` function,
+ * which verifies the token server side and emails the message through Resend.
+ * Nothing is written to Firestore any more — success is a 200 from the
+ * function and nothing else.
  *
- * `UNDER_CONSTRUCTION` swaps the form for a "not yet available" panel so the
- * section is still visible but can no longer receive messages (this keeps the
- * section from being spammed while the mail contact is being reworked).
- *
- * `compact` trims the outer chrome so the same form can sit in the overview
- * page and on the standalone /contact route.
+ * A hidden `website` field is the honeypot: it is sent in the JSON body but a
+ * filled value means a bot, so the submit is dropped without a request (the
+ * server enforces the same check independently).
  */
 export default function ContactForm() {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef(null);
 
   const update = (field) => (event) => setFormData((prev) => ({ ...prev, [field]: event.target.value }));
 
+  const clearTurnstile = () => {
+    setTurnstileToken("");
+    turnstileRef.current?.reset?.();
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    // Honeypot: a bot filled the hidden field. Report success and send nothing.
+    if (formData.website.trim() !== "") {
+      setFormData(EMPTY_FORM);
+      setStatus("success");
+      window.setTimeout(() => setStatus("idle"), 3000);
+      return;
+    }
 
     if (!turnstileToken) {
       setStatus("error");
@@ -54,16 +61,12 @@ export default function ContactForm() {
         throw new Error("Failed validation or email sending");
       }
 
-      await addDoc(collection(db, "messages"), {
-        name: String(formData.name),
-        email: String(formData.email),
-        message: String(formData.message),
-        createdAt: serverTimestamp(),
-        read: false,
-      });
-
       setStatus("success");
       setFormData(EMPTY_FORM);
+      // A Turnstile token is single-use: clear it and re-arm the widget so a
+      // second message in the same page load gets a fresh token (and the submit
+      // button stays disabled until it does).
+      clearTurnstile();
       window.setTimeout(() => setStatus("idle"), 3000);
     } catch (error) {
       console.error(error);
@@ -95,28 +98,6 @@ export default function ContactForm() {
       </>
     );
 
-  if (UNDER_CONSTRUCTION) {
-    return (
-      <div
-        className="relative flex flex-col items-center gap-4 rounded-3xl border border-sky-aqua-500/15 bg-slate-950/50 p-6 text-center backdrop-blur-xl sm:p-10"
-        role="status"
-      >
-        <div className="hud-corner hud-corner--tl" />
-        <div className="hud-corner hud-corner--tr" />
-        <div className="hud-corner hud-corner--bl" />
-        <div className="hud-corner hud-corner--br" />
-        <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-sky-aqua-400/80">
-          contact portal // under construction
-        </p>
-        <p className="max-w-md font-light text-slate-300">
-          The mail contact form is temporarily offline while I secure it from
-          spam and abuse. You will be able to reach me again here once it is
-          up.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <form
       onSubmit={handleSubmit}
@@ -126,6 +107,19 @@ export default function ContactForm() {
       <div className="hud-corner hud-corner--tr" />
       <div className="hud-corner hud-corner--bl" />
       <div className="hud-corner hud-corner--br" />
+
+      {/* Honeypot: hidden from visitors, tempting to bots. */}
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={update("website")}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        data-testid="contact-honeypot"
+        className="sr-only"
+      />
 
       <Reveal delay={60} className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <label className="flex flex-col gap-2">
@@ -170,16 +164,19 @@ export default function ContactForm() {
       </Reveal>
 
       <Turnstile
+        ref={turnstileRef}
         siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY || "0x4AAAAAAExR9uilSklFgVCg"}
-        options={{ size: "invisible" }}
+        options={{ size: "invisible", action: "contact" }}
         onSuccess={(token) => setTurnstileToken(token)}
+        onExpire={clearTurnstile}
+        onError={clearTurnstile}
       />
 
       <Reveal delay={180}>
         <div className="flex flex-col gap-3">
           <p className="text-xs leading-relaxed text-slate-500">
-            Sending this form passes your name, email and message to me — stored in Firestore and
-            emailed through Resend — so I can reply. Details are in the{" "}
+            Sending this form passes your name, email and message to me — emailed to me through Resend — so I can
+            reply. Details are in the{" "}
             <Link
               to="/privacy"
               className="text-sky-aqua-300 underline decoration-sky-aqua-500/40 underline-offset-2 transition-colors hover:text-sky-aqua-200"

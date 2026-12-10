@@ -41,7 +41,12 @@ describe("Legal routes", () => {
 
     expect(text).toMatch(/FDPIC/);
     expect(text).toMatch(/no tracking cookies/i);
-    expect(text).toMatch(/currently disabled/i);
+    // The notice must no longer claim the form is disabled/inactive, and must
+    // not claim messages are stored in Firestore.
+    expect(text).not.toMatch(/currently disabled/i);
+    expect(text).not.toMatch(/inactive/i);
+    expect(text).not.toMatch(/stored in Firestore/i);
+    expect(text).not.toMatch(/message documents/i);
     expect(text).toContain(CONTROLLER.email);
   });
 
