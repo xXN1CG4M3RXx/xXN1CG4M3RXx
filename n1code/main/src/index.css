@@ -197,7 +197,11 @@
 
 /* `overflow-x: hidden` on body alone does not stop sideways panning on
    mobile browsers — the viewport still honours it, so it has to go on the
-   root too. */
+   root too. But `hidden` on body also makes body's `overflow-y` compute to
+   `auto` (spec: visible→auto when the other axis is hidden), turning body
+   into a scroll container that swallows wheel events over the content —
+   the page only scrolled when the cursor was over the fixed header. `clip`
+   clips the same overflow without creating a scroll container. */
 html {
   overflow-y: auto;
   overflow-x: hidden;
@@ -217,7 +221,7 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
 }
