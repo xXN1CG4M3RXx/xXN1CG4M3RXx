@@ -22,7 +22,8 @@ export default function ContactForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileRef = useRef(null);
 
-  const update = (field) => (event) => setFormData((prev) => ({ ...prev, [field]: event.target.value }));
+  const update = (field) => (event) =>
+    setFormData((prev) => ({ ...prev, [field]: event.target.value }));
 
   const clearTurnstile = () => {
     setTurnstileToken("");
@@ -123,7 +124,9 @@ export default function ContactForm() {
 
       <Reveal delay={60} className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className="pl-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-300">Name</span>
+          <span className="pl-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-300">
+            Name
+          </span>
           <input
             type="text"
             required
@@ -135,7 +138,9 @@ export default function ContactForm() {
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="pl-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-300">Email</span>
+          <span className="pl-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-300">
+            Email
+          </span>
           <input
             type="email"
             required
@@ -165,7 +170,7 @@ export default function ContactForm() {
 
       <Turnstile
         ref={turnstileRef}
-        siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY || "0x4AAAAAAExR9uilSklFgVCg"}
+        siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
         options={{ size: "invisible", action: "contact" }}
         onSuccess={(token) => setTurnstileToken(token)}
         onExpire={clearTurnstile}
@@ -175,8 +180,8 @@ export default function ContactForm() {
       <Reveal delay={180}>
         <div className="flex flex-col gap-3">
           <p className="text-xs leading-relaxed text-slate-500">
-            Sending this form passes your name, email and message to me — emailed to me through Resend — so I can
-            reply. Details are in the{" "}
+            Sending this form passes your name, email and message to me —
+            emailed to me through Resend — so I can reply. Details are in the{" "}
             <Link
               to="/privacy"
               className="text-sky-aqua-300 underline decoration-sky-aqua-500/40 underline-offset-2 transition-colors hover:text-sky-aqua-200"
