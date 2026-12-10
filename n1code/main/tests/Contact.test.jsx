@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { MemoryRouter } from "react-router";
 import Contact from "../src/pages/Contact";
@@ -35,13 +35,13 @@ describe("Contact", () => {
     fetchCachedData.mockImplementation((type) => Promise.resolve(EMPTY[type] ?? null));
   });
 
-  it("renders the standalone page and the form", () => {
+  it("renders the standalone page with the under-construction panel", () => {
     render(<MemoryRouter><Contact /></MemoryRouter>);
 
     expect(screen.getByRole("heading", { name: /let's connect/i })).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("What should I call you?")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Where can I reply?")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("What's on your mind?")).toBeInTheDocument();
+    expect(screen.getByText(/under construction/i)).toBeInTheDocument();
+    // The live mail form must NOT be rendered while the contact is disabled.
+    expect(screen.queryByPlaceholderText("What should I call you?")).not.toBeInTheDocument();
   });
 });
 
@@ -50,71 +50,24 @@ describe("ContactForm", () => {
     vi.clearAllMocks();
   });
 
-  it("renders the form fields", () => {
+  it("renders the under-construction panel instead of the form", () => {
     render(<ContactForm />);
 
-    expect(screen.getByPlaceholderText("What should I call you?")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Where can I reply?")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("What's on your mind?")).toBeInTheDocument();
+    expect(screen.getByText(/under construction/i)).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText("What should I call you?")).not.toBeInTheDocument();
   });
 
-  it("submits successfully", async () => {
-    global.fetch.mockResolvedValueOnce({ ok: true });
-    addDoc.mockResolvedValueOnce({});
-
+  it("does not submit when the contact is under construction", async () => {
     render(<ContactForm />);
 
-    fireEvent.change(screen.getByPlaceholderText("What should I call you?"), {
-      target: { value: "John Doe" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("Where can I reply?"), {
-      target: { value: "john@example.com" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("What's on your mind?"), {
-      target: { value: "Hello" },
-    });
+    // No submit button should exist while the form is disabled.
+    expect(screen.queryByRole("button", { name: /Send Message/i })).not.toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: /Send Message/i })).not.toBeDisabled();
+      expect(screen.getByText(/under construction/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Send Message/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/Sent Successfully!/i)).toBeInTheDocument();
-    });
-
-    expect(addDoc).toHaveBeenCalled();
-    expect(global.fetch).toHaveBeenCalled();
-  });
-
-  it("handles a submission error", async () => {
-    global.fetch.mockResolvedValueOnce({
-      ok: false,
-      json: () => Promise.resolve({ error: "Failed" }),
-    });
-    addDoc.mockRejectedValueOnce(new Error("Firebase Error"));
-
-    render(<ContactForm />);
-
-    fireEvent.change(screen.getByPlaceholderText("What should I call you?"), {
-      target: { value: "John" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("Where can I reply?"), {
-      target: { value: "j@j.com" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("What's on your mind?"), {
-      target: { value: "Hi" },
-    });
-
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: /Send Message/i })).not.toBeDisabled();
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: /Send Message/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/Error Sending/i)).toBeInTheDocument();
-    });
+    expect(global.fetch).not.toHaveBeenCalled();
+    expect(addDoc).not.toHaveBeenCalled();
   });
 });
