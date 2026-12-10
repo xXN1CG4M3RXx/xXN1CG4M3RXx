@@ -540,12 +540,6 @@ export default function Home() {
         {stripAnime.length > 0 && <AnimeStrip entries={stripAnime} />}
         <SetupSection setup={setup} />
         <ContactSection profile={profile} />
-
-        <footer className="border-t border-white/5 px-4 py-10 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-slate-600">
-            © {new Date().getFullYear()} n1code — built with react, firebase and too much coffee
-          </p>
-        </footer>
       </main>
     </div>
   );

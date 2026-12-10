@@ -101,6 +101,18 @@ async function generateSitemap() {
         changefreq: 'yearly',
         priority: '0.5',
         docRef: null
+      },
+      {
+        path: '/privacy',
+        changefreq: 'yearly',
+        priority: '0.3',
+        docRef: null
+      },
+      {
+        path: '/imprint',
+        changefreq: 'yearly',
+        priority: '0.3',
+        docRef: null
       }
     ];
 

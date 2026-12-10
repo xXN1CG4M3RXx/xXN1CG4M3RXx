@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { AlertCircle, CheckCircle, Send } from "lucide-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { Turnstile } from "@marsidev/react-turnstile";
@@ -175,13 +176,26 @@ export default function ContactForm() {
       />
 
       <Reveal delay={180}>
-        <button
-          type="submit"
-        disabled={status === "submitting" || !turnstileToken}
-        className="mt-2 flex w-full items-center justify-center gap-3 rounded-2xl bg-sky-aqua-500 px-8 py-4 font-bold text-slate-900 shadow-lg shadow-sky-aqua-500/25 transition-all duration-300 hover:scale-[1.02] hover:bg-sky-aqua-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 md:w-auto md:self-end"
-      >
-          {buttonLabel}
-        </button>
+        <div className="flex flex-col gap-3">
+          <p className="text-xs leading-relaxed text-slate-500">
+            Sending this form passes your name, email and message to me — stored in Firestore and
+            emailed through Resend — so I can reply. Details are in the{" "}
+            <Link
+              to="/privacy"
+              className="text-sky-aqua-300 underline decoration-sky-aqua-500/40 underline-offset-2 transition-colors hover:text-sky-aqua-200"
+            >
+              privacy notice
+            </Link>
+            .
+          </p>
+          <button
+            type="submit"
+            disabled={status === "submitting" || !turnstileToken}
+            className="mt-2 flex w-full items-center justify-center gap-3 rounded-2xl bg-sky-aqua-500 px-8 py-4 font-bold text-slate-900 shadow-lg shadow-sky-aqua-500/25 transition-all duration-300 hover:scale-[1.02] hover:bg-sky-aqua-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 md:w-auto md:self-end"
+          >
+            {buttonLabel}
+          </button>
+        </div>
       </Reveal>
     </form>
   );

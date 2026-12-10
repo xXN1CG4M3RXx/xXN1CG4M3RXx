@@ -58,6 +58,8 @@ describe("App routing", () => {
     "/anime",
     "/games",
     "/contact",
+    "/privacy",
+    "/imprint",
     "/does-not-exist",
   ];
 
@@ -74,6 +76,55 @@ describe("App routing", () => {
 
     expect(document.body.innerHTML).not.toBe("");
     expect(screen.queryByText(/Something went wrong/i)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["/privacy", /privacy/i],
+    ["/imprint", /imprint/i],
+  ])("renders the %s heading", async (route, heading) => {
+    seedSite();
+
+    await act(async () => {
+      render(
+        <MemoryRouter initialEntries={[route]}>
+          <App />
+        </MemoryRouter>
+      );
+    });
+
+    // The lazy chunk has to resolve before the heading exists, so poll for it.
+    expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+  });
+
+  it("renders the shared footer, with the legal links, on a detail route", async () => {
+    seedSite();
+
+    await act(async () => {
+      render(
+        <MemoryRouter initialEntries={["/skills"]}>
+          <App />
+        </MemoryRouter>
+      );
+    });
+
+    expect(await screen.findByRole("link", { name: /^privacy$/i })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: /^imprint$/i })).toHaveAttribute("href", "/imprint");
+  });
+
+  it.each(["/", "/privacy", "/skills"])("renders exactly one footer on %s", async (route) => {
+    seedSite();
+
+    await act(async () => {
+      render(
+        <MemoryRouter initialEntries={[route]}>
+          <App />
+        </MemoryRouter>
+      );
+    });
+
+    // The footer comes from the App shell, not the routed page: exactly one.
+    expect(await screen.findByRole("link", { name: /^privacy$/i })).toBeInTheDocument();
+    expect(document.querySelectorAll("footer")).toHaveLength(1);
   });
 
   it("redirects the legacy /interests route to /games", async () => {

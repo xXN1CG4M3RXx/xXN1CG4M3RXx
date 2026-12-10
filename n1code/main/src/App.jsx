@@ -5,6 +5,7 @@ import Backdrop from "./components/Backdrop";
 import Home from "./pages/Home";
 import ErrorPage from "./pages/ErrorPage";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import Footer from "./components/Footer";
 
 // Only the overview is needed for first paint; the detail routes load on demand.
 const Projects = lazy(() => import("./pages/Projects").then((m) => ({ default: m.default })));
@@ -14,6 +15,8 @@ const Setup = lazy(() => import("./pages/Setup").then((m) => ({ default: m.defau
 const Anime = lazy(() => import("./pages/Anime").then((m) => ({ default: m.default })));
 const Games = lazy(() => import("./pages/Games").then((m) => ({ default: m.default })));
 const Contact = lazy(() => import("./pages/Contact").then((m) => ({ default: m.default })));
+const PrivacyPage = lazy(() => import("./pages/Legal").then((m) => ({ default: m.PrivacyPage })));
+const ImprintPage = lazy(() => import("./pages/Legal").then((m) => ({ default: m.ImprintPage })));
 
 /** Stand-in shown while a lazily-loaded route chunk is in flight. */
 function RouteFallback() {
@@ -65,6 +68,8 @@ export default function App() {
               <Route path="/anime" element={<Anime />} />
               <Route path="/games" element={<Games />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/imprint" element={<ImprintPage />} />
 
               {/* The old combined interests route is now split into two pages. */}
               <Route path="/interests" element={<Navigate to="/games" replace />} />
@@ -76,6 +81,9 @@ export default function App() {
           </Suspense>
         </div>
       </ErrorBoundary>
+
+      {/* One footer for every route: /, the detail pages and the legal docs. */}
+      <Footer />
     </div>
   );
 }
